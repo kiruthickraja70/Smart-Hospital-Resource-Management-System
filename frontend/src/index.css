@@ -66,6 +66,10 @@ body {
     transition: transform 0.3s ease;
   }
 
+  .sidebar.open {
+    transform: translateX(0);
+  }
+
   .main-content {
     margin-left: 0 !important;
   }

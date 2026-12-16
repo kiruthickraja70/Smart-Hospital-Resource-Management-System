@@ -30,7 +30,7 @@ const Doctors = () => {
   };
 
   const openCreate = () => {
-    setForm({ name: '', email: '', phone: '', specialization: '', department: 'General Medicine', availability: 'available', experience: 0, qualification: '' });
+    setForm({ name: '', email: '', password: '', phone: '', specialization: '', department: 'General Medicine', availability: 'available', experience: 0, qualification: '' });
     setEditMode(false);
     setShowModal(true);
   };
@@ -49,8 +49,8 @@ const Doctors = () => {
         await api.put(`/doctors/${selectedId}`, form);
         setMessage({ text: 'Doctor updated', type: 'success' });
       } else {
-        await api.post('/doctors', form);
-        setMessage({ text: 'Doctor created', type: 'success' });
+        await api.post('/auth/doctors', form);
+        setMessage({ text: 'Doctor account created', type: 'success' });
       }
       setShowModal(false);
       fetchDoctors();
@@ -139,11 +139,14 @@ const Doctors = () => {
                   <div className="row">
                     <div className="col-md-6 mb-3"><label className="form-label">Name *</label><input className="form-control" value={form.name || ''} onChange={(e) => setForm({ ...form, name: e.target.value })} required /></div>
                     <div className="col-md-6 mb-3"><label className="form-label">Email *</label><input type="email" className="form-control" value={form.email || ''} onChange={(e) => setForm({ ...form, email: e.target.value })} required /></div>
+                    {!editMode && (
+                      <div className="col-md-6 mb-3"><label className="form-label">Password *</label><input type="password" className="form-control" value={form.password || ''} onChange={(e) => setForm({ ...form, password: e.target.value })} required minLength={6} placeholder="Min 6 characters" /></div>
+                    )}
                     <div className="col-md-6 mb-3"><label className="form-label">Phone *</label><input className="form-control" value={form.phone || ''} onChange={(e) => setForm({ ...form, phone: e.target.value })} required /></div>
                     <div className="col-md-6 mb-3"><label className="form-label">Specialization *</label><input className="form-control" value={form.specialization || ''} onChange={(e) => setForm({ ...form, specialization: e.target.value })} required /></div>
                     <div className="col-md-6 mb-3"><label className="form-label">Department *</label><select className="form-select" value={form.department || ''} onChange={(e) => setForm({ ...form, department: e.target.value })} required>{DEPARTMENTS.map((d) => <option key={d} value={d}>{d}</option>)}</select></div>
                     <div className="col-md-6 mb-3"><label className="form-label">Availability</label><select className="form-select" value={form.availability || 'available'} onChange={(e) => setForm({ ...form, availability: e.target.value })}><option value="available">Available</option><option value="unavailable">Unavailable</option><option value="on_leave">On Leave</option></select></div>
-                    <div className="col-md-6 mb-3"><label className="form-label">Experience (years)</label><input type="number" className="form-control" value={form.experience || 0} onChange={(e) => setForm({ ...form, experience: parseInt(e.target.value) })} min="0" /></div>
+                    <div className="col-md-6 mb-3"><label className="form-label">Experience (years)</label><input type="number" className="form-control" value={form.experience ?? 0} onChange={(e) => setForm({ ...form, experience: e.target.value === '' ? 0 : Math.max(0, parseInt(e.target.value, 10) || 0) })} min="0" /></div>
                     <div className="col-md-6 mb-3"><label className="form-label">Qualification</label><input className="form-control" value={form.qualification || ''} onChange={(e) => setForm({ ...form, qualification: e.target.value })} /></div>
                   </div>
                 </div>

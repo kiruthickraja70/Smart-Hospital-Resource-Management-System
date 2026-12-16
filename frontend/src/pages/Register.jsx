@@ -61,13 +61,6 @@ const Register = () => {
                     <label className="form-label">Email</label>
                     <input type="email" className="form-control" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} required />
                   </div>
-                  <div className="mb-3">
-                    <label className="form-label">Role</label>
-                    <select className="form-select" value={form.role} onChange={(e) => setForm({ ...form, role: e.target.value })}>
-                      <option value="patient">Patient</option>
-                      <option value="doctor">Doctor</option>
-                    </select>
-                  </div>
                   <div className="row">
                     <div className="col-md-6 mb-3">
                       <label className="form-label">Password</label>

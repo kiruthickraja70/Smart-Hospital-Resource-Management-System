@@ -13,8 +13,10 @@ const Dashboard = () => {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    fetchDashboardData();
-  }, [user]);
+    if (user) {
+      fetchDashboardData();
+    }
+  }, [user, profile]);
 
   const fetchDashboardData = async () => {
     try {

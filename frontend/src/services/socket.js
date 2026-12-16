@@ -6,7 +6,11 @@ let socket = null;
 
 export const getSocket = () => {
   if (!socket) {
-    socket = io(SOCKET_URL, { autoConnect: true });
+    const token = localStorage.getItem('token');
+    socket = io(SOCKET_URL, {
+      autoConnect: true,
+      auth: { token },
+    });
   }
   return socket;
 };
