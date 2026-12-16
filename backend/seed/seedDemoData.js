@@ -20,6 +20,28 @@ const ensureUser = async ({ name, email, password, role, phone }) => {
   let user = await User.findOne({ email });
   if (!user) {
     user = await User.create({ name, email, password, role, phone });
+    return user;
+  }
+
+  let changed = false;
+  if (user.role !== role) {
+    user.role = role;
+    changed = true;
+  }
+  if (!user.isActive) {
+    user.isActive = true;
+    changed = true;
+  }
+  if (name && user.name !== name) {
+    user.name = name;
+    changed = true;
+  }
+  if (phone && user.phone !== phone) {
+    user.phone = phone;
+    changed = true;
+  }
+  if (changed) {
+    await user.save();
   }
   return user;
 };
