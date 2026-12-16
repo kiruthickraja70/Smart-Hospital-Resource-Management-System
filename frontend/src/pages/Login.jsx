@@ -54,10 +54,10 @@ const Login = () => {
                   Don't have an account? <Link to="/register">Register</Link>
                 </p>
                 <div className="mt-4 p-3 bg-light rounded small">
-                  <strong>Demo Accounts:</strong><br />
-                  Admin: admin@hospital.com / admin123<br />
-                  Doctor: sarah@hospital.com / doctor123<br />
-                  Patient: john@patient.com / patient123
+                  <strong>Demo Accounts (Demo Mode):</strong><br />
+                  Admin: admin.demo@smarthospital.demo / DemoAdmin123!<br />
+                  Doctor: sarah.demo@smarthospital.demo / DemoDoctor123!<br />
+                  Patient: john.demo@patient.demo / DemoPatient123!
                 </div>
               </div>
             </div>
