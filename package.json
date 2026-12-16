@@ -1,14 +1,12 @@
 {
-  "dependencies": {
-    "bcryptjs": "^3.0.3",
-    "cors": "^2.8.6",
-    "dotenv": "^17.4.2",
-    "express": "^5.2.1",
-    "jsonwebtoken": "^9.0.3",
-    "mongodb": "^7.4.0",
-    "mongoose": "^9.8.1"
-  },
-  "devDependencies": {
-    "nodemon": "^3.1.14"
+  "name": "smart-hospital-resource-management",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Smart Hospital Resource Management System",
+  "scripts": {
+    "dev:backend": "npm --prefix backend run dev",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "build:frontend": "npm --prefix frontend run build",
+    "test:backend": "npm --prefix backend test"
   }
 }

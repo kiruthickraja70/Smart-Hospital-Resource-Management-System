@@ -4,7 +4,6 @@ import api from '../services/api';
 import AlertMessage from '../components/AlertMessage';
 import LoadingSpinner from '../components/LoadingSpinner';
 
-const DEPARTMENTS = ['Cardiology', 'Neurology', 'Orthopedics', 'Pediatrics', 'General Medicine', 'Emergency', 'ICU', 'Surgery', 'Radiology'];
 const BLOOD_GROUPS = ['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-'];
 
 const Patients = () => {
@@ -84,12 +83,25 @@ const Patients = () => {
   const addHistory = async (e) => {
     e.preventDefault();
     try {
-      await api.post(`/patients/${selectedPatient._id}/medical-history`, historyForm);
+      const { data } = await api.post(`/patients/${selectedPatient._id}/medical-history`, historyForm);
+      setSelectedPatient(data.data);
+      setHistoryForm({ condition: '', diagnosis: '', treatment: '', notes: '' });
       setMessage({ text: 'Medical history added', type: 'success' });
-      setShowHistoryModal(false);
       fetchPatients();
     } catch (err) {
       setMessage({ text: err.response?.data?.message || 'Failed to add history', type: 'danger' });
+    }
+  };
+
+  const deleteHistory = async (historyId) => {
+    if (!window.confirm('Delete this medical history record?')) return;
+    try {
+      const { data } = await api.delete(`/patients/${selectedPatient._id}/medical-history/${historyId}`);
+      setSelectedPatient(data.data);
+      setMessage({ text: 'Medical history record deleted', type: 'success' });
+      fetchPatients();
+    } catch (err) {
+      setMessage({ text: err.response?.data?.message || 'Failed to delete history', type: 'danger' });
     }
   };
 
@@ -174,10 +186,20 @@ const Patients = () => {
                 {selectedPatient.medicalHistory?.length > 0 && (
                   <div className="mb-4">
                     {selectedPatient.medicalHistory.map((h) => (
-                      <div key={h._id} className="border rounded p-3 mb-2">
-                        <strong>{h.condition}</strong> <small className="text-muted">({new Date(h.date).toLocaleDateString()})</small>
-                        <p className="mb-1 small"><strong>Diagnosis:</strong> {h.diagnosis}</p>
-                        <p className="mb-0 small"><strong>Treatment:</strong> {h.treatment}</p>
+                      <div key={h._id} className="border rounded p-3 mb-2 d-flex justify-content-between align-items-start">
+                        <div>
+                          <strong>{h.condition}</strong> <small className="text-muted">({new Date(h.date).toLocaleDateString()})</small>
+                          <p className="mb-1 small"><strong>Diagnosis:</strong> {h.diagnosis}</p>
+                          <p className="mb-0 small"><strong>Treatment:</strong> {h.treatment}</p>
+                        </div>
+                        <button
+                          type="button"
+                          className="btn btn-sm btn-outline-danger"
+                          title="Delete record"
+                          onClick={() => deleteHistory(h._id)}
+                        >
+                          <i className="bi bi-trash"></i>
+                        </button>
                       </div>
                     ))}
                   </div>

@@ -1,17 +1,20 @@
+import { lazy, Suspense } from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import ProtectedRoute from './components/ProtectedRoute';
-import Login from './pages/Login';
-import Register from './pages/Register';
-import Dashboard from './pages/Dashboard';
-import Patients from './pages/Patients';
-import Doctors from './pages/Doctors';
-import Appointments from './pages/Appointments';
-import BookAppointment from './pages/BookAppointment';
-import DoctorDashboard from './pages/DoctorDashboard';
-import Beds from './pages/Beds';
-import Prescriptions from './pages/Prescriptions';
-import Analytics from './pages/Analytics';
+import LoadingSpinner from './components/LoadingSpinner';
+
+const Login = lazy(() => import('./pages/Login'));
+const Register = lazy(() => import('./pages/Register'));
+const Dashboard = lazy(() => import('./pages/Dashboard'));
+const Patients = lazy(() => import('./pages/Patients'));
+const Doctors = lazy(() => import('./pages/Doctors'));
+const Appointments = lazy(() => import('./pages/Appointments'));
+const BookAppointment = lazy(() => import('./pages/BookAppointment'));
+const DoctorDashboard = lazy(() => import('./pages/DoctorDashboard'));
+const Beds = lazy(() => import('./pages/Beds'));
+const Prescriptions = lazy(() => import('./pages/Prescriptions'));
+const Analytics = lazy(() => import('./pages/Analytics'));
 
 const PublicRoute = ({ children }) => {
   const { user, loading } = useAuth();
@@ -24,7 +27,8 @@ function App() {
   return (
     <AuthProvider>
       <BrowserRouter>
-        <Routes>
+        <Suspense fallback={<LoadingSpinner />}>
+          <Routes>
           <Route path="/login" element={<PublicRoute><Login /></PublicRoute>} />
           <Route path="/register" element={<PublicRoute><Register /></PublicRoute>} />
 
@@ -57,7 +61,8 @@ function App() {
 
           <Route path="/" element={<Navigate to="/dashboard" replace />} />
           <Route path="*" element={<Navigate to="/dashboard" replace />} />
-        </Routes>
+          </Routes>
+        </Suspense>
       </BrowserRouter>
     </AuthProvider>
   );

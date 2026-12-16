@@ -3,8 +3,9 @@ import Doctor from '../models/Doctor.js';
 import Appointment from '../models/Appointment.js';
 import Bed from '../models/Bed.js';
 import Prescription from '../models/Prescription.js';
+import { asyncHandler } from '../utils/asyncHandler.js';
 
-export const getDashboardStats = async (req, res) => {
+export const getDashboardStats = asyncHandler(async (req, res) => {
   const [totalPatients, totalDoctors, totalAppointments, totalBeds, occupiedBeds, totalPrescriptions] =
     await Promise.all([
       Patient.countDocuments(),
@@ -35,9 +36,9 @@ export const getDashboardStats = async (req, res) => {
       bedByCategory,
     },
   });
-};
+});
 
-export const getMonthlyReport = async (req, res) => {
+export const getMonthlyReport = asyncHandler(async (req, res) => {
   const year = parseInt(req.query.year || new Date().getFullYear(), 10);
 
   const monthlyAppointments = await Appointment.aggregate([
@@ -96,9 +97,9 @@ export const getMonthlyReport = async (req, res) => {
   });
 
   res.json({ success: true, data: { year, monthly: appointmentsByMonth } });
-};
+});
 
-export const getDepartmentStats = async (req, res) => {
+export const getDepartmentStats = asyncHandler(async (req, res) => {
   const doctorsByDept = await Doctor.aggregate([
     { $group: { _id: '$department', count: { $sum: 1 } } },
     { $sort: { count: -1 } },
@@ -112,4 +113,4 @@ export const getDepartmentStats = async (req, res) => {
   ]);
 
   res.json({ success: true, data: { doctorsByDept, appointmentsByDept } });
-};
+});

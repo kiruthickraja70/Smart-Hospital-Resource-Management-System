@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useAuth } from '../context/AuthContext';
 import api from '../services/api';
-import { generatePrescriptionPDF } from '../utils/generatePDF';
 import AlertMessage from '../components/AlertMessage';
 import LoadingSpinner from '../components/LoadingSpinner';
 
@@ -81,7 +80,10 @@ const Prescriptions = () => {
 
   const handleDownload = async (id) => {
     try {
-      const { data } = await api.get(`/prescriptions/${id}`);
+      const [{ data }, { generatePrescriptionPDF }] = await Promise.all([
+        api.get(`/prescriptions/${id}`),
+        import('../utils/generatePDF'),
+      ]);
       generatePrescriptionPDF(data.data);
     } catch {
       setMessage({ text: 'Failed to download PDF', type: 'danger' });
